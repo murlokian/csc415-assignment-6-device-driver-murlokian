@@ -1,9 +1,11 @@
-# objects built by make 
+# modules & objects built by make 
+# and everything else i don't want to see......
 *.o
 *.ko
 
 *.cmd
 *.symvers
 *.order
-*.mod
 
+*.mod
+*.mod.c

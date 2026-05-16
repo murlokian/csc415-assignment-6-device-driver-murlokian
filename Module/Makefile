@@ -15,3 +15,7 @@ all:
 clean:
 	make -C $(KERNELDIR) M=$(PWD) clean
 
+# REQUIRED BEFORE RUNNING main.c IN /Test
+# (from lecture slides)
+# sudo rmmod vigenere_char_driver
+# sudo insmod vigenere_char_driver.ko
