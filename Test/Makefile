@@ -52,8 +52,9 @@ OBJ = $(ROOTNAME)$(HW)$(FOPTION).o
 $(ROOTNAME)$(HW)$(FOPTION): $(OBJ)
 	$(CC) -o $@ $^ $(CFLAGS) $(LIBS)
 
+# added -f to avoid prompts for removing write-protected files
 clean:
-	rm *.o $(ROOTNAME)$(HW)$(FOPTION)
+	rm -f *.o $(ROOTNAME)$(HW)$(FOPTION)
 
 run: $(ROOTNAME)$(HW)$(FOPTION)
 	./$(ROOTNAME)$(HW)$(FOPTION) $(RUNOPTIONS)
