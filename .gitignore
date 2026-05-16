@@ -1,0 +1,9 @@
+# objects built by make 
+*.o
+*.ko
+
+*.cmd
+*.symvers
+*.order
+*.mod
+
