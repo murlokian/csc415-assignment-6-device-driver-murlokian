@@ -254,44 +254,83 @@ static ssize_t vig_read(struct file *file, char __user *buf,
 * ioctl command handler
 *
 * used for:
-*   - changing mode
+*   - changing mode (encrypy decrypt)
 *   - setting key
 *   - clearing buffers
+* 
+* file: open fd; `private_data` holds internal buffers and state
+*
+* cmd:  the ioctl command code sent by the user application
+*        (ie VIGENERE_SET_ENCRYPT, VIGENERE_SET_KEY, ...)
+* arg:  optional argument passed by the user application;
+*        handled differently based on cmd
+*
+* returns 0 on success, or a negative error code on failure
 */
 static long vig_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
+    // retrieve the per-open state struct stored during open()
+    // all buffers, keys, and mode settings are scoped to this instance,
+    // so every operation in this function works through this pointer
     struct vig_state *state = file->private_data;
+
+    // temporary kernel-space buffer used to safely receive the key
+    // from user space before copying it into the state struct 
+    //staging the copy here lets us validate the data before
+    // acquiring the mutex, keeping the critical section short
     char temp_key[VIGENERE_KEY_SIZE];
 
+    // if private_data was never set, there is nothing to operate on.
+    // return ENODEV to signal that the device is not usable
     if (state == NULL)
         return -ENODEV;
 
     switch (cmd) {
+
+    /* VIGENERE_SET_ENCRYPT: switch the driver into encryption mode.
+    * after updating the mode, transform_buffer() is called immediately
+    * so the output buffer reflects the new mode right away. any
+    * subsequent read() will return the encrypted version of the
+    * current input buffer without requiring a new write() */
     case VIGENERE_SET_ENCRYPT:
         mutex_lock(&state->lock);
-
         state->mode = MODE_ENCRYPT;
-        transform_buffer(state);
-
+        transform_buffer(state);      // re-encrypt current input buffer 
         mutex_unlock(&state->lock);
-
         printk(KERN_INFO "vigenere: mode set to encrypt\n");
         break;
 
+    // VIGENERE_SET_DECRYPT: mirror of SET_ENCRYPT for decryption mode.
+    //  the same pipeline is reused; only the mode variable changes,
+    // which causes transform_buffer() to apply the inverse operation
     case VIGENERE_SET_DECRYPT:
         mutex_lock(&state->lock);
-
         state->mode = MODE_DECRYPT;
-        transform_buffer(state);
-
+        transform_buffer(state);      // re-decrypt current input buffer 
         mutex_unlock(&state->lock);
-
         printk(KERN_INFO "vigenere: mode set to decrypt\n");
         break;
 
+    /* VIGENERE_SET_KEY: update the cipher key used for transformation.
+    *
+    * the copy from user space is done before acquiring the mutex to
+    * avoid holding the lock during a potentially faulting memory
+    * operation. if the copy fails, we return early without ever
+    * touching shared state.
+    *
+    * after a successful copy, we re-run transform_buffer() so the
+    * output immediately reflects the new key, consistent with the
+    * behavior of the mode-change cases above. */
     case VIGENERE_SET_KEY:
+        /* zero out the temp buffer first to ensure no leftover data
+        * remains if the user-provided string is shorter than the
+        * maximum key size; prevents garbage from leaking into
+        * the key buffer via strncpy below. */
         memset(temp_key, 0, VIGENERE_KEY_SIZE);
 
+        // copy at most VIGENERE_KEY_SIZE - 1 bytes from user space,
+        // leaving room for a null terminator
+        // returns non-zero if any bytes could not be read from the user address 
         if (copy_from_user(temp_key,
                            (char __user *)arg,
                            VIGENERE_KEY_SIZE - 1))
@@ -299,39 +338,48 @@ static long vig_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 
         mutex_lock(&state->lock);
 
+        // copy the validated key into the state struct and force-terminate it 
+        // to guarantee it is a valid C string regardless of what the user application sent
         strncpy(state->key_buf, temp_key, VIGENERE_KEY_SIZE);
         state->key_buf[VIGENERE_KEY_SIZE - 1] = '\0';
 
+        // calculate and cache the key length so transform_buffer()
+        // does not need to recompute it on every read/write 
         state->key_len = strnlen(state->key_buf, VIGENERE_KEY_SIZE);
 
+        // an empty key is not valid for the Vigenere cipher since the algo requires
+        // at least one key character for the modulo cycling logic to work correctly
         if (state->key_len == 0) {
             mutex_unlock(&state->lock);
             return -EINVAL;
         }
 
-        transform_buffer(state);
-
+        transform_buffer(state);      // apply new key to current buffer
         mutex_unlock(&state->lock);
-
         printk(KERN_INFO "vigenere: key updated\n");
         break;
 
+    /* VIGENERE_CLEAR: wipe both the input and output buffers and reset
+    * the stored data length to zero. 
+    * after this command, read() will return nothing until the user application writes new input
+    * this also discards any previously transformed output, ensuring
+    * stale ciphertext or plaintext cannot be read back unintentionally. */
     case VIGENERE_CLEAR:
         mutex_lock(&state->lock);
-
-        memset(state->input_buf, 0, BUF_SIZE);
-        memset(state->output_buf, 0, BUF_SIZE);
-        state->data_len = 0;
-
+        memset(state->input_buf,  0, BUF_SIZE);   // clear raw input 
+        memset(state->output_buf, 0, BUF_SIZE);   // clear transformed output 
+        state->data_len = 0;                      // mark buffers as empty
         mutex_unlock(&state->lock);
-
         printk(KERN_INFO "vigenere: buffers cleared\n");
         break;
 
+    // any unrecognized command code is rejected with EINVAL
+    //      (std convention for ioctl handlers in Linux)
     default:
         return -EINVAL;
     }
 
+    // all recognized commands completed successfully
     return 0;
 }
 
