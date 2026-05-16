@@ -33,8 +33,8 @@
 # will delete the executable and any object files in your directory.
 #
 
-FIRSTNAME=
-LASTNAME=
+FIRSTNAME=ROSA
+LASTNAME=MELTON
 
 ROOTNAME=$(LASTNAME)_$(FIRSTNAME)_HW
 HW=6
