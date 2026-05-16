@@ -10,18 +10,15 @@
 * Description:: Character device driver implementation for a
 *               Vigenere cipher encryption/decryption service.
 *
-*               Creates /dev/vigenere and allows user-space
-*               programs to:
-*                   - send strings to encrypt/decrypt
-*                   - configure cipher key
-*                   - toggle encrypt/decrypt mode
-*                   - clear driver buffers
+* Creates /dev/vigenere and allows user-space programs to
+*       > send strings to encrypt/decrypt
+*       > configure cipher key
+*       > toggle encrypt/decrypt mode
+*       > clear driver buffers
 *
-*               This version stores driver state per open file instance
-*               using file->private_data, similar to the device driver
-*               approach shown in class. A mutex protects each open
-*               session's buffers, key, and mode from unsafe concurrent
-*               access.
+*  Stores driver state per open file instance using file->private_data
+*  (like the approach shown in class/vids)
+*  A mutex protects each open session's buffers, key, and mode 
 *
 **************************************************************/
 
