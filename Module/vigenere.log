@@ -1,0 +1,172 @@
+[13496.911080] vigenere_char_driver: loading out-of-tree module taints kernel.
+[13496.911132] vigenere_char_driver: module verification failed: signature and/or required key missing - tainting kernel
+[13496.923382] vigenere: loaded major=237 minor=0
+[13532.359825] vigenere: device opened
+[13532.360180] vigenere: key updated
+[13532.360184] vigenere: mode set to encrypt
+[13532.360190] vigenere: wrote and transformed 15 bytes
+[13532.360197] vigenere: read 15 bytes
+[13532.360933] vigenere: mode set to decrypt
+[13532.360938] vigenere: wrote and transformed 15 bytes
+[13532.361025] vigenere: buffers cleared
+[13532.361030] vigenere: device closed
+[13545.518023] vigenere: device opened
+[13545.518865] vigenere: key updated
+[13545.518872] vigenere: mode set to encrypt
+[13545.518877] vigenere: wrote and transformed 15 bytes
+[13545.518884] vigenere: read 15 bytes
+[13545.520067] vigenere: mode set to decrypt
+[13545.520078] vigenere: wrote and transformed 15 bytes
+[13545.520626] vigenere: buffers cleared
+[13545.520634] vigenere: device closed
+[52948.643431] vigenere: device opened
+[52955.904272] vigenere: buffers cleared
+[52961.120918] vigenere: key updated
+[52961.120931] vigenere: mode set to encrypt
+[52966.091550] vigenere: wrote and transformed 18 bytes
+[52966.091571] vigenere: read 18 bytes
+[52973.543482] vigenere: key updated
+[52973.543496] vigenere: mode set to decrypt
+[52984.072579] vigenere: wrote and transformed 17 bytes
+[52996.633568] vigenere: buffers cleared
+[53023.713150] vigenere: device closed
+[53472.954020] vigenere: device opened
+[53479.929525] vigenere: key updated
+[53479.929538] vigenere: mode set to encrypt
+[53483.033957] vigenere: wrote and transformed 11 bytes
+[53483.033972] vigenere: read 11 bytes
+[53486.354519] vigenere: key updated
+[53486.354533] vigenere: mode set to decrypt
+[53486.372944] vigenere: wrote and transformed 11 bytes
+[54445.472500] vigenere: buffers cleared
+[54448.386717] vigenere: device closed
+[54535.045391] vigenere: unloaded
+[54547.334700] vigenere: loaded major=237 minor=0
+[54568.242677] vigenere: device opened
+[54574.331732] vigenere: key updated
+[54574.331745] vigenere: mode set to encrypt
+[54578.208643] vigenere: wrote and transformed 11 bytes
+[54578.208658] vigenere: read 11 bytes
+[54584.228763] vigenere: key updated
+[54584.228775] vigenere: mode set to decrypt
+[54601.370424] vigenere: wrote and transformed 11 bytes
+[54601.370440] vigenere: read 11 bytes
+[54604.348284] vigenere: key updated
+[54604.348299] vigenere: mode set to decrypt
+[54604.348303] vigenere: wrote and transformed 11 bytes
+[54604.348312] vigenere: read 11 bytes
+[54617.832775] vigenere: key updated
+[54617.832791] vigenere: mode set to decrypt
+[54626.059310] vigenere: wrote and transformed 11 bytes
+[54626.059325] vigenere: read 11 bytes
+[54629.294317] vigenere: key updated
+[54629.294330] vigenere: mode set to decrypt
+[54629.294335] vigenere: wrote and transformed 11 bytes
+[54629.294343] vigenere: read 11 bytes
+[54641.620635] vigenere: buffers cleared
+[54644.251960] vigenere: key updated
+[54644.251968] vigenere: mode set to decrypt
+[54644.251971] vigenere: wrote and transformed 11 bytes
+[54644.251974] vigenere: read 11 bytes
+[54688.740293] vigenere: device closed
+[55715.373853] vigenere: device opened
+[55754.532605] vigenere: device closed
+[55806.113613] vigenere: device opened
+[55815.673194] vigenere: key updated
+[55815.673207] vigenere: mode set to encrypt
+[55823.077638] vigenere: wrote and transformed 28 bytes
+[55823.077653] vigenere: read 28 bytes
+[55827.884420] vigenere: key updated
+[55827.884431] vigenere: mode set to decrypt
+[55827.884435] vigenere: wrote and transformed 28 bytes
+[55827.884442] vigenere: read 28 bytes
+[55855.004058] vigenere: key updated
+[55855.004072] vigenere: mode set to decrypt
+[55856.778720] vigenere: wrote and transformed 4 bytes
+[55856.778734] vigenere: read 4 bytes
+[55878.920372] vigenere: buffers cleared
+[55879.261027] vigenere: key updated
+[55879.261038] vigenere: mode set to decrypt
+[55879.261042] vigenere: wrote and transformed 28 bytes
+[55879.261047] vigenere: read 28 bytes
+[55881.769424] vigenere: device closed
+[55888.379191] vigenere: device opened
+[58424.052548] vigenere: device closed
+[60954.253859] vigenere: unloaded
+[60954.338715] vigenere: loaded major=237 minor=0
+[61379.365191] vigenere: device opened
+[61395.961668] vigenere: device closed
+[61428.382071] vigenere: unloaded
+[61587.270409] vigenere: loaded major=237 minor=0
+[61666.673752] vigenere: device opened
+[61692.298442] vigenere: device closed
+[61698.289006] vigenere: device opened
+[61706.949920] vigenere: key updated
+[61706.949929] vigenere: mode set to encrypt
+[61709.633018] vigenere: wrote and transformed 13 bytes
+[61709.633037] vigenere: read 13 bytes
+[61721.307970] vigenere: device closed
+[61799.965813] vigenere: device opened
+[61825.158602] vigenere: key updated
+[61825.158616] vigenere: mode set to decrypt
+[61826.525447] vigenere: wrote and transformed 3 bytes
+[61826.525737] vigenere: read 3 bytes
+[61833.882668] vigenere: device closed
+[61893.575534] vigenere: device opened
+[61897.428641] vigenere: key updated
+[61897.428728] vigenere: mode set to encrypt
+[61899.504764] vigenere: wrote and transformed 2 bytes
+[61899.504777] vigenere: read 2 bytes
+[61906.491412] vigenere: key updated
+[61906.491425] vigenere: mode set to decrypt
+[61906.491429] vigenere: wrote and transformed 2 bytes
+[61906.491436] vigenere: read 2 bytes
+[61960.526315] vigenere: device closed
+[62034.347038] vigenere: device opened
+[62039.707989] vigenere: key updated
+[62039.708003] vigenere: mode set to encrypt
+[62041.809097] vigenere: wrote and transformed 5 bytes
+[62041.809111] vigenere: read 5 bytes
+[62051.313934] vigenere: device closed
+[62120.139027] vigenere: device opened
+[62123.133637] vigenere: device closed
+[66683.229485] vigenere: unloaded
+[66697.583496] vigenere: loaded major=237 minor=0
+[66705.668065] vigenere: device opened, per-open state allocated
+[66708.888994] vigenere: key updated
+[66708.889008] vigenere: mode set to encrypt
+[66710.922459] vigenere: wrote and transformed 5 bytes
+[66710.922477] vigenere: read 5 bytes
+[66718.090507] vigenere: key updated
+[66718.090520] vigenere: mode set to decrypt
+[66718.112875] vigenere: wrote and transformed 5 bytes
+[66718.112884] vigenere: read 5 bytes
+[66734.990456] vigenere: buffers cleared
+[66741.805407] vigenere: device closed, per-open state freed
+[73106.111307] vigenere: unloaded
+[73108.933438] vigenere: loaded major=237 minor=0
+[73150.612503] vigenere: unloaded
+[73334.331828] vigenere: loaded major=237 minor=0
+[73341.965064] vigenere: device opened, per-open state allocated
+[73463.342899] vigenere: key updated
+[73463.342904] vigenere: mode set to encrypt
+[73481.460095] vigenere: wrote and transformed 11 bytes
+[73481.460109] vigenere: read 11 bytes
+[73520.433958] vigenere: key updated
+[73520.433968] vigenere: mode set to decrypt
+[73520.433974] vigenere: wrote and transformed 11 bytes
+[73520.433980] vigenere: read 11 bytes
+[73571.995378] vigenere: key updated
+[73571.995390] vigenere: mode set to decrypt
+[73588.531123] vigenere: wrote and transformed 11 bytes
+[73588.531136] vigenere: read 11 bytes
+[73603.214457] vigenere: key updated
+[73603.214464] vigenere: mode set to decrypt
+[73604.889119] vigenere: wrote and transformed 5 bytes
+[73604.889132] vigenere: read 5 bytes
+[73612.760339] vigenere: key updated
+[73612.760350] vigenere: mode set to decrypt
+[73613.653143] vigenere: wrote and transformed 5 bytes
+[73613.653156] vigenere: read 5 bytes
+[73699.985973] vigenere: buffers cleared
+[73731.773164] vigenere: device closed, per-open state freed
